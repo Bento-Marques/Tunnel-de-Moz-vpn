@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Tunnel de Moz VPN</title>
+  <meta name="description" content="Ficheiros VPN gratuitos e VIP para Vodacom e Tmcel.">
+  <style>
+    :root {
+      --ink: #07111f;
+      --navy: #0b1a2d;
+      --blue: #1677ff;
+      --cyan: #54d6ff;
+      --green: #19c58a;
+      --paper: #f4f7fb;
+      --line: #dde5ef;
+      --muted: #68758a;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .nav-wrap {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+    header {
+      position: absolute;
+      z-index: 20;
+      width: 100%;
+      color: white;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--blue), #4d43ff);
+      box-shadow: 0 10px 30px rgba(22,119,255,.28);
+      font-weight: 900;
+    }
+    .brand strong { display: block; letter-spacing: -.02em; }
+    .brand small { display: block; margin-top: 3px; color: #9fb0c7; font-size: 10px; letter-spacing: .12em; }
+    nav { display: flex; align-items: center; gap: 28px; }
+    nav a { color: #ccd7e6; text-decoration: none; font-size: 14px; font-weight: 650; }
+    nav a:hover { color: white; }
+    .nav-cta {
+      padding: 11px 16px; border: 1px solid rgba(255,255,255,.16);
+      border-radius: 10px; background: rgba(255,255,255,.07);
+    }
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(circle at 82% 30%, rgba(39,123,255,.22), transparent 22%),
+        radial-gradient(circle at 66% 78%, rgba(84,214,255,.10), transparent 18%),
+        linear-gradient(135deg, #07111f 0%, #0b1b31 58%, #10294b 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 50px;
+      padding-top: 74px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: #79dfff; font-size: 12px; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--cyan); }
+    h1 {
+      max-width: 670px;
+      margin: 18px 0 20px;
+      font-size: clamp(44px, 6vw, 78px);
+      line-height: .96;
+      letter-spacing: -.055em;
+    }
+    h1 span {
+      display: block;
+      color: var(--cyan);
+    }
+    .hero-copy { max-width: 590px; color: #b8c5d8; font-size: 18px; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 30px; }
+    .button {
+      min-height: 52px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 0; border-radius: 12px;
+      padding: 0 20px;
+      color: white; text-decoration: none;
+      font-weight: 800; cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--blue); box-shadow: 0 16px 35px rgba(22,119,255,.24); }
+    .button-whatsapp { background: var(--green); color: #06251a; }
+    .button-secondary { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13); }
+    .hero-art { position: relative; min-height: 430px; }
+    .globe {
+      position: absolute; right: 10px; top: 18px;
+      width: 380px; height: 380px;
+      border: 1px solid rgba(84,214,255,.18);
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle, transparent 0 38px, rgba(84,214,255,.07) 39px 40px),
+        radial-gradient(circle at 50% 50%, rgba(22,119,255,.18), transparent 55%);
+      box-shadow: inset 0 0 80px rgba(84,214,255,.04), 0 0 70px rgba(22,119,255,.08);
+    }
+    .globe::before, .globe::after {
+      content: ""; position: absolute; border: 1px solid rgba(84,214,255,.12); border-radius: 50%;
+    }
+    .globe::before { inset: 48px -12px; }
+    .globe::after { inset: -12px 82px; }
+    .status-card {
+      position: absolute; z-index: 2;
+      width: 250px; padding: 18px;
+      border: 1px solid rgba(255,255,255,.12); border-radius: 16px;
+      background: rgba(11,26,45,.88); backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.25);
+    }
+    .status-card.top { right: 0; top: 70px; }
+    .status-card.bottom { left: 18px; bottom: 45px; }
+    .status-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+    .status-live { color: #64edbb; font-size: 11px; }
+    .status-big { margin-top: 12px; font-size: 26px; font-weight: 850; letter-spacing: -.03em; }
+    .bars { height: 40px; display: flex; align-items: end; gap: 5px; margin-top: 10px; }
+    .bars i { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(var(--cyan), var(--blue)); }
+    .trust { display: flex; gap: 20px; margin-top: 34px; color: #91a1b7; font-size: 12px; }
+    .trust strong { color: white; font-size: 16px; display: block; }
+    main { position: relative; }
+    .catalog { padding: 88px 0 70px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 28px; }
+    .section-head h2 { margin: 8px 0 0; font-size: clamp(30px, 4vw, 44px); letter-spacing: -.04em; }
+    .kicker { color: var(--blue); font-size: 12px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .controls { display: grid; grid-template-columns: minmax(260px, 1fr) auto auto; gap: 10px; margin-bottom: 20px; }
+    .search, select {
+      height: 50px; border: 1px solid var(--line); border-radius: 11px;
+      background: white; color: var(--ink); outline: none;
+    }
+    .search { width: 100%; padding: 0 16px 0 44px; background-image: radial-gradient(circle, transparent 8px, #7d899a 8.5px 9.5px, transparent 10px); background-repeat: no-repeat; background-position: 18px 17px; }
+    select { min-width: 170px; padding: 0 38px 0 14px; }
+    .search:focus, select:focus { border-color: #93b8f5; box-shadow: 0 0 0 4px rgba(22,119,255,.07); }
+    .filters { display: flex; gap: 8px; margin-bottom: 22px; overflow-x: auto; padding-bottom: 4px; }
+    .filter {
+      flex: 0 0 auto; height: 38px; padding: 0 14px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: white; color: #5d6878; font-size: 13px; font-weight: 750;
+      cursor: pointer;
+    }
+    .filter.active { color: white; background: var(--ink); border-color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      min-height: 276px;
+      display: flex; flex-direction: column;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: white; padding: 20px;
+      box-shadow: 0 12px 35px rgba(25,43,72,.05);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #b9c9df; box-shadow: 0 18px 42px rgba(25,43,72,.10); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 7px 9px; font-size: 11px; font-weight: 850; }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; }
+    .vodacom { background: #fff1f1; color: #be3645; }
+    .vodacom::before { background: #e94151; }
+    .tmcel { background: #fff7dc; color: #94680b; }
+    .tmcel::before { background: #e9ac25; }
+    .price { color: #fff; background: var(--ink); border-radius: 999px; padding: 7px 9px; font-size: 11px; font-weight: 850; }
+    .price.free { color: #087c54; background: #ddf7eb; }
+    .card h3 { margin: 20px 0 7px; font-size: 19px; letter-spacing: -.025em; }
+    .app { color: var(--blue); font-size: 12px; font-weight: 800; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .card-meta { margin-top: auto; padding-top: 15px; border-top: 1px solid #edf1f6; display: flex; align-items: center; justify-content: space-between; color: #7a8697; font-size: 11px; }
+    .card-action {
+      width: 100%; height: 44px; margin-top: 16px;
+      border: 0; border-radius: 10px;
+      background: var(--blue); color: white;
+      font-weight: 850; cursor: pointer;
+    }
+    .card-action.buy { background: var(--green); color: #06251a; }
+    .empty { display: none; text-align: center; border: 1px dashed #cbd6e4; border-radius: 18px; padding: 50px 20px; color: var(--muted); background: white; }
+    .support {
+      margin: 20px 0 80px;
+      border-radius: 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 30px;
+      padding: 44px;
+      color: white;
+      background: linear-gradient(110deg, #0b63d8, #183a9f);
+      overflow: hidden;
+    }
+    .support h2 { margin: 8px 0 8px; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.04em; }
+    .support p { max-width: 620px; margin: 0; color: #d4e2ff; line-height: 1.65; }
+    footer { border-top: 1px solid var(--line); background: white; }
+    .footer-wrap { min-height: 110px; display: flex; align-items: center; justify-content: space-between; color: #7a8595; font-size: 12px; }
+    .footer-brand { color: var(--ink); font-weight: 850; }
+    .toast {
+      position: fixed; z-index: 50; right: 20px; bottom: 20px;
+      max-width: 340px; padding: 14px 16px;
+      border-radius: 12px; background: var(--ink); color: white;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+      transform: translateY(100px); opacity: 0; transition: .25s ease;
+      font-size: 13px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    @media (max-width: 900px) {
+      nav a:not(.nav-cta) { display: none; }
+      .hero { min-height: auto; }
+      .hero-grid { grid-template-columns: 1fr; padding: 140px 0 70px; }
+      .hero-art { display: none; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .controls { grid-template-columns: 1fr 150px; }
+      .controls select:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .nav-wrap { height: 68px; }
+      .brand small { display: none; }
+      .brand strong { font-size: 14px; }
+      .nav-cta { padding: 9px 11px; font-size: 12px; }
+      .hero-grid { padding-top: 118px; }
+      h1 { font-size: 48px; }
+      .hero-copy { font-size: 16px; }
+      .hero-actions { flex-direction: column; }
+      .button { width: 100%; }
+      .trust { gap: 12px; justify-content: space-between; }
+      .catalog { padding-top: 58px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .controls { grid-template-columns: 1fr; }
+      .controls select { width: 100%; }
+      .controls select:last-child { grid-column: auto; }
+      .grid { grid-template-columns: 1fr; }
+      .support { padding: 28px 22px; align-items: start; flex-direction: column; }
+      .footer-wrap { min-height: 130px; flex-direction: column; justify-content: center; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#" aria-label="Início">
+        <span class="brand-mark">MZ</span>
+        <span><strong>TUNNEL DE MOZ VPN</strong><small>FAST • SECURE • CONNECTED</small></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#ficheiros">Ficheiros</a>
+        <a href="#suporte">Suporte</a>
+        <a class="nav-cta" href="https://wa.me/258835225410" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Conexão segura em Moçambique</div>
+        <h1>Internet livre.<span>Conexão rápida.</span></h1>
+        <p class="hero-copy">Ficheiros VPN gratuitos e servidores VIP optimizados para Vodacom e Tmcel. Escolhe o teu plano e começa em poucos minutos.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#ficheiros">Ver ficheiros <span aria-hidden="true">↓</span></a>
+          <a class="button button-whatsapp" href="https://wa.me/258835225410" target="_blank" rel="noopener">Comprar VIP</a>
+        </div>
+        <div class="trust">
+          <span><strong>2</strong> Operadoras</span>
+          <span><strong>6</strong> Aplicações</span>
+          <span><strong>24/7</strong> Suporte</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="globe"></div>
+        <div class="status-card top">
+          <div class="status-head"><span>Vodacom</span><span class="status-live">● Online</span></div>
+          <div class="status-big">38 ms</div>
+          <div class="bars">
+            <i style="height:35%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:82%"></i><i style="height:70%"></i><i style="height:92%"></i>
+          </div>
+        </div>
+        <div class="status-card bottom">
+          <div class="status-head"><span>Protecção ativa</span><span class="status-live">● Seguro</span></div>
+          <div class="status-big">TLS 1.3</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="catalog container" id="ficheiros">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Catálogo disponível</span>
+          <h2>Escolhe o teu ficheiro</h2>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input class="search" id="search" type="search" placeholder="Pesquisar servidor ou aplicação" aria-label="Pesquisar servidor ou aplicação">
+        <select id="operator" aria-label="Filtrar operadora">
+          <option value="all">Todas operadoras</option>
+          <option value="Vodacom">Vodacom</option>
+          <option value="Tmcel">Tmcel</option>
+        </select>
+        <select id="access" aria-label="Filtrar tipo de acesso">
+          <option value="all">Todos os planos</option>
+          <option value="free">Gratuitos</option>
+          <option value="paid">VIP</option>
+        </select>
+      </div>
+
+      <div class="filters" id="appFilters" aria-label="Filtrar aplicação"></div>
+      <div class="grid" id="fileGrid"></div>
+      <div class="empty" id="empty">Nenhum ficheiro corresponde aos filtros seleccionados.</div>
+    </section>
+
+    <section class="support container" id="suporte">
+      <div>
+        <span class="kicker" style="color:#79dfff">Suporte directo</span>
+        <h2>Precisas de ajuda ou acesso VIP?</h2>
+        <p>Fala com o ADM Bento pelo WhatsApp para resolver a tua ligação ou adquirir um servidor privado.</p>
+      </div>
+      <a class="button button-whatsapp" href="https://wa.me/258835225410?text=Ol%C3%A1%2C%20quero%20informações%20sobre%20o%20VPN" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span class="footer-brand">TUNNEL DE MOZ VPN</span>
+      <span>© 2026 • Configurações para utilização autorizada</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const files = [
+      { title: "Vodacom Turbo #01", operator: "Vodacom", app: "Dark Tunnel", access: "free", validity: "7 dias", downloads: 342, description: "Ligação rápida para navegação diária e redes sociais." },
+      { title: "Tmcel Super Speed VIP", operator: "Tmcel", app: "HTTP Injector", access: "paid", price: 50, validity: "30 dias", downloads: 189, description: "Servidor privado de baixa latência para Tmcel." },
+      { title: "Vodacom Gaming & Stream", operator: "Vodacom", app: "TLS Tunnel", access: "paid", price: 75, validity: "30 dias", downloads: 274, description: "Acesso prioritário optimizado para vídeo e jogos." },
+      { title: "Tmcel Lite Connect", operator: "Tmcel", app: "WyrVPN Lite", access: "free", validity: "5 dias", downloads: 156, description: "Configuração leve, rápida e fácil de importar." },
+      { title: "Vodacom Astro Secure", operator: "Vodacom", app: "Astro VPN", access: "free", validity: "7 dias", downloads: 215, description: "Túnel encriptado compatível com Astro VPN." },
+      { title: "Tmcel BD NET Pro", operator: "Tmcel", app: "BD NET", access: "paid", price: 60, validity: "30 dias", downloads: 98, description: "Plano mensal com reconexão automática e suporte." }
+    ];
+
+    const grid = document.getElementById("fileGrid");
+    const filters = document.getElementById("appFilters");
+    const search = document.getElementById("search");
+    const operator = document.getElementById("operator");
+    const access = document.getElementById("access");
+    const empty = document.getElementById("empty");
+    let appFilter = "all";
+
+    const apps = ["all", ...new Set(files.map(file => file.app))];
+    filters.innerHTML = apps.map(app => `
+      <button class="filter ${app === "all" ? "active" : ""}" data-app="${app}" type="button">${app === "all" ? "Todas aplicações" : app}</button>
+    `).join("");
+
+    function escaped(value) {
+      const node = document.createElement("span");
+      node.textContent = value;
+      return node.innerHTML;
+    }
+
+    function render() {
+      const term = search.value.trim().toLowerCase();
+      const result = files.filter(file =>
+        (operator.value === "all" || file.operator === operator.value) &&
+        (access.value === "all" || file.access === access.value) &&
+        (appFilter === "all" || file.app === appFilter) &&
+        (!term || `${file.title} ${file.app} ${file.operator} ${file.description}`.toLowerCase().includes(term))
+      );
+
+      grid.innerHTML = result.map(file => {
+        const paid = file.access === "paid";
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="badge ${file.operator.toLowerCase()}">${escaped(file.operator)}</span>
+              <span class="price ${paid ? "" : "free"}">${paid ? `${file.price} MZN` : "GRATUITO"}</span>
+            </div>
+            <h3>${escaped(file.title)}</h3>
+            <span class="app">${escaped(file.app)} • ${escaped(file.validity)}</span>
+            <p>${escaped(file.description)}</p>
+            <div class="card-meta">
+              <span>${file.downloads.toLocaleString("pt-PT")} downloads</span>
+              <span>Ligação segura</span>
+            </div>
+            <button class="card-action ${paid ? "buy" : ""}" type="button" onclick="${paid ? `buyVip('${escaped(file.title)}', ${file.price})` : `downloadFree('${escaped(file.title)}')`}">
+              ${paid ? `Comprar • ${file.price} MZN` : "Descarregar ficheiro"}
+            </button>
+          </article>`;
+      }).join("");
+      empty.style.display = result.length ? "none" : "block";
+    }
+
+    function downloadFree(title) {
+      const content = `Tunnel de Moz VPN\\nServidor: ${title}\\nConfiguração de demonstração`;
+      const blob = new Blob([content], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.txt`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+      showToast(`Ficheiro "${title}" descarregado.`);
+    }
+
+    function buyVip(title, price) {
+      const message = encodeURIComponent(`Olá, quero comprar "${title}" por ${price} MZN.`);
+      window.open(`https://wa.me/258835225410?text=${message}`, "_blank", "noopener");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    filters.addEventListener("click", event => {
+      const button = event.target.closest("[data-app]");
+      if (!button) return;
+      appFilter = button.dataset.app;
+      document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      render();
+    });
+    search.addEventListener("input", render);
+    operator.addEventListener("change", render);
+    access.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
